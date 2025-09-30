@@ -1,0 +1,94 @@
+@property --radius{
+    syntax: '<percentage>';
+    inherits: true;
+    initial-value: -5%;
+}
+@keyframes scene-transition {
+    to{
+        --radius: 105%;
+    }
+
+}
+.scenes{
+    position :relative;
+    aspect-ratio: 2.4/1;
+    outline : 2px solid #ccc;
+
+}
+
+.movie-1, .movie-2{
+    position : absolute;
+    inset : 0;
+    background-size: cover;;
+}
+.movie-1{
+    background-image: url("https://www.hdwallpapers.in/thumbs/2021/vivo_animation_hd_vivo-t2.jpg");
+}
+.movie-2{
+    background-image: url("https://www.hdwallpapers.in/thumbs/2021/funny_face_animation_smurf_illustration_hd_funny_face-t2.jpg");
+     z-index: -1;
+    -webkit-mask-image: radial-gradient(
+        circle,#fff calc(var(--radius) - 5%),
+        transparent calc(varr(--radius) +5%)
+    );
+}
+
+.scenes:is(:hover,:focus) .movie-2{
+    z-index:1;
+    animation: scene-transition 2s linear forwards;
+}
+.scenes_title{
+    position:absolute;
+    max-width: 45%;
+    margin: min(40px,4vw);
+    font-size: 1.25em;
+}
+.movie-1, .scenes_title{
+    top:0;
+    right:0;
+    color:#fff;
+    text-align: right;
+}
+.movie-2, .scenes_title
+{
+    bottom :0;
+    left:0;
+    color:#fff;
+    text-align: left;
+}
+* , *::before, *::after{
+    box-sizing: border-box;
+}
+body{
+    display: grid;
+    place-items: center;
+    min-height:100vh;
+    margin:0;
+    padding:20px;
+    color:#fff;
+    background-color: #111;
+    font-family : sans-serif;
+    letter-spacing: 0.1rem;
+}
+.wrapper{
+    display:grid;
+    gap:30px;
+    width: min(1000px ,100%);
+
+}
+.intro{
+    text-align:center;
+}
+.heading{
+    margin:0;
+    font-size: 2.5em;
+}
+.heading::before, .heading::after
+{
+    content: "-";
+}
+.nudge{
+    margin:0;
+    color:#888;
+    font: size 1.25em;
+}
